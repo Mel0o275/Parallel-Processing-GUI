@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.pp.VisualizerController"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: #F4F6FA;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18"
+              style="-fx-background-color: #202A44; -fx-padding: 15px 28px;">
+
+            <Button text="← Back"
+                    onAction="#goBack"
+                    style="-fx-background-color: #34415F; -fx-text-fill: white; -fx-background-radius: 7; -fx-padding: 8px 15px;"/>
+
+            <VBox spacing="3">
+                <Label text="Sorting Visualizer"
+                       style="-fx-text-fill: white; -fx-font-size: 23px; -fx-font-weight: bold;"/>
+
+                <Label text="Merge Sort Animation"
+                       style="-fx-text-fill: #B8C5DA; -fx-font-size: 12px;"/>
+            </VBox>
+
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12" style="-fx-padding: 18px 30px;">
+
+            <VBox spacing="4">
+                <Label text="Merge Sort Visualization"
+                       style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #202A44;"/>
+
+                <Label text="Generate an array and watch how Merge Sort divides and merges its elements."
+                       wrapText="true"
+                       style="-fx-font-size: 12px; -fx-text-fill: #667085;"/>
+            </VBox>
+
+            <!-- Array Settings -->
+            <VBox spacing="10"
+                  style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 14px 20px;">
+
+                <Label text="Array Settings"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #202A44;"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+
+                    <Label text="Array Type:"
+                           style="-fx-font-size: 13px;"/>
+
+                    <ComboBox fx:id="inputTypeCombo"
+                              promptText="Select Array Type"
+                              prefWidth="160"
+                              onAction="#handleInputTypeChange"/>
+
+                    <Label text="Array Size:"
+                           style="-fx-font-size: 13px;"/>
+
+                    <TextField fx:id="sizeField"
+                               promptText="Enter size"
+                               prefWidth="100"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button text="Generate Array"
+                            onAction="#generateArray"
+                            maxWidth="180"
+                            style="-fx-background-color: #4776E6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 9px 16px;"/>
+
+                </HBox>
+
+                <HBox fx:id="customInputBox"
+                      spacing="10"
+                      alignment="CENTER_LEFT"
+                      visible="false"
+                      managed="false">
+
+                    <Label text="Custom Numbers:"
+                           style="-fx-font-size: 13px;"/>
+
+                    <TextField fx:id="customArrayField"
+                               promptText="Example: 8, 3, 5, 1, 9, 2"
+                               prefWidth="400"/>
+
+                </HBox>
+
+            </VBox>
+
+            <!-- Visualization Area -->
+            <VBox spacing="7"
+                  VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 12px 20px;">
+
+                <Label text="Array Visualization"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #202A44;"/>
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Each bar represents an element in the array."
+                           style="-fx-font-size: 11px; -fx-text-fill: #667085;"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Label fx:id="comparisonCountLabel"
+                           text="Comparisons: 0"
+                           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #4776E6;"/>
+                </HBox>
+
+                <Pane fx:id="arrayPane"
+                      prefHeight="250"
+                      minHeight="220"
+                      style="-fx-background-color: #FAFBFD; -fx-background-radius: 8;"/>
+
+            </VBox>
+
+            <!-- Animation Controls -->
+            <VBox spacing="8"
+                  style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 12px 20px;">
+
+                <Label text="Animation Controls"
+                       style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #202A44;"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+
+                    <Button text="▶ Start"
+                            onAction="#startSorting"
+                            style="-fx-background-color: #16A085; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 8px 18px;"/>
+
+                    <Button text="Ⅱ Pause"
+                            onAction="#pauseSorting"
+                            style="-fx-background-color: #F0AD4E; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 8px 18px;"/>
+
+                    <Button text="↻ Reset"
+                            onAction="#resetSorting"
+                            style="-fx-background-color: #E76F51; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 8px 18px;"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Label text="Speed:"
+                           style="-fx-font-size: 13px;"/>
+
+                    <Slider fx:id="speedSlider"
+                            min="1"
+                            max="10"
+                            value="5"
+                            prefWidth="160"/>
+
+                </HBox>
+
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

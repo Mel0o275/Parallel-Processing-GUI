@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.pp.BenchmarkController"
+            prefWidth="1100" prefHeight="700"
+            style="-fx-background-color: #F4F6FA;">
+
+    <!-- Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18"
+              style="-fx-background-color: #202A44; -fx-padding: 15px 28px;">
+
+            <Button text="← Back"
+                    onAction="#goBack"
+                    style="-fx-background-color: #34415F; -fx-text-fill: white; -fx-background-radius: 7; -fx-padding: 8px 15px;"/>
+
+            <VBox spacing="3">
+                <Label text="Algorithm Benchmark"
+                       style="-fx-text-fill: white; -fx-font-size: 23px; -fx-font-weight: bold;"/>
+
+                <Label text="Performance Analysis"
+                       style="-fx-text-fill: #B8C5DA; -fx-font-size: 12px;"/>
+            </VBox>
+
+        </HBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background: #F4F6FA; -fx-background-color: transparent;">
+
+            <VBox spacing="16" style="-fx-padding: 22px 30px;">
+
+                <!-- Page Title -->
+                <VBox spacing="5">
+                    <Label text="Performance Comparison"
+                           style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #202A44;"/>
+
+                    <Label text="Measure and compare the execution time of different sorting algorithms."
+                           wrapText="true"
+                           style="-fx-font-size: 13px; -fx-text-fill: #667085;"/>
+                </VBox>
+
+                <!-- Benchmark Settings -->
+                <VBox spacing="13"
+                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 18px 22px;">
+
+                    <Label text="Benchmark Settings"
+                           style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #202A44;"/>
+
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+
+                        <Label text="Array Size:"
+                               style="-fx-font-size: 13px; -fx-text-fill: #475467;"/>
+
+                        <ComboBox fx:id="sizeCombo"
+                                  promptText="Select Size"
+                                  prefWidth="150"/>
+
+                        <Label text="Input Type:"
+                               style="-fx-font-size: 13px; -fx-text-fill: #475467;"/>
+
+                        <ComboBox fx:id="inputTypeCombo"
+                                  promptText="Select Type"
+                                  prefWidth="170"/>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button text="▶ Run Benchmark"
+                                onAction="#runBenchmark"
+                                style="-fx-background-color: #4776E6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 10px 18px;"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- Results Table -->
+                <VBox spacing="12"
+                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 18px 22px;">
+
+                    <Label text="Benchmark Results"
+                           style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #202A44;"/>
+
+                    <TableView fx:id="resultsTable"
+                               prefHeight="190"
+                               minHeight="160">
+
+                        <columns>
+
+                            <TableColumn fx:id="algorithmColumn"
+                                         text="Algorithm"
+                                         prefWidth="350"/>
+
+                            <TableColumn fx:id="timeColumn"
+                                         text="Average Time (ms)"
+                                         prefWidth="250"/>
+
+                            <TableColumn fx:id="speedupColumn"
+                                         text="Speedup"
+                                         prefWidth="200"/>
+
+                        </columns>
+
+                    </TableView>
+
+                    <Label fx:id="statusLabel"
+                           text="Choose the array settings and run the benchmark."
+                           wrapText="true"
+                           style="-fx-text-fill: #667085; -fx-font-size: 12px;"/>
+
+                </VBox>
+
+                <!-- Performance Chart -->
+                <VBox spacing="10"
+                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 18px 22px;">
+
+                    <Label text="Execution Time Comparison"
+                           style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #202A44;"/>
+
+                    <Label text="Compare the average execution time of each algorithm."
+                           style="-fx-font-size: 12px; -fx-text-fill: #667085;"/>
+
+                    <BarChart fx:id="performanceChart"
+                              title="Average Execution Time"
+                              prefHeight="320"
+                              minHeight="280"
+                              animated="false"
+                              legendVisible="false"
+                              categoryGap="45"
+                              barGap="10">
+
+                        <xAxis>
+                            <CategoryAxis label="Sorting Algorithm"/>
+                        </xAxis>
+
+                        <yAxis>
+                            <NumberAxis label="Time (ms)"
+                                        forceZeroInRange="true"/>
+                        </yAxis>
+
+                    </BarChart>
+
+                </VBox>
+
+            </VBox>
+
+        </ScrollPane>
+    </center>
+
+</BorderPane>

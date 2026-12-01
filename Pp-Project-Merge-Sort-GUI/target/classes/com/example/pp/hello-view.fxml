@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.pp.HelloController"
+            prefWidth="1100"
+            prefHeight="700"
+            style="-fx-background-color: #F4F6FA;">
+
+    <top>
+        <VBox spacing="5" style="-fx-background-color: #202B46;">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <Label text="Merge Sort Studio"
+                   style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+
+            <Label text="Parallel Merge Sort Project"
+                   style="-fx-text-fill: #B8C4DC; -fx-font-size: 14px;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: #F4F6FA; -fx-background-color: #F4F6FA;">
+
+            <VBox spacing="25" alignment="TOP_CENTER">
+                <padding>
+                    <Insets top="35" right="40" bottom="35" left="40"/>
+                </padding>
+
+                <VBox spacing="8" alignment="CENTER">
+                    <Label text="Welcome to Merge Sort Studio"
+                           style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #202B46;"/>
+
+                    <Label text="Explore sorting algorithms, visualize their behavior, and compare performance."
+                           wrapText="true"
+                           style="-fx-font-size: 14px; -fx-text-fill: #68748A;"/>
+                </VBox>
+
+                <GridPane hgap="20" vgap="20" alignment="CENTER">
+
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- Card 1 -->
+                    <VBox GridPane.columnIndex="0"
+                          GridPane.rowIndex="0"
+                          spacing="12"
+                          alignment="CENTER"
+                          prefHeight="190"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E7F0; -fx-border-radius: 12;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+
+                        <Label text="Sorting Visualizer"
+                               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #202B46;"/>
+
+                        <Label text="Watch how Merge Sort works step by step."
+                               wrapText="true"
+                               alignment="CENTER"
+                               style="-fx-text-fill: #68748A; -fx-font-size: 13px;"/>
+
+                        <Button text="Open Visualizer"
+                                onAction="#openVisualizer"
+                                prefWidth="170"
+                                style="-fx-background-color: #4263EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                    </VBox>
+
+                    <!-- Card 2 -->
+                    <VBox GridPane.columnIndex="1"
+                          GridPane.rowIndex="0"
+                          spacing="12"
+                          alignment="CENTER"
+                          prefHeight="190"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E7F0; -fx-border-radius: 12;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+
+                        <Label text="Algorithm Benchmark"
+                               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #202B46;"/>
+
+                        <Label text="Compare execution times of different sorting algorithms."
+                               wrapText="true"
+                               alignment="CENTER"
+                               style="-fx-text-fill: #68748A; -fx-font-size: 13px;"/>
+
+                        <Button text="Open Benchmark"
+                                onAction="#openBenchmark"
+                                prefWidth="170"
+                                style="-fx-background-color: #4263EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                    </VBox>
+
+                    <!-- Card 3 -->
+                    <VBox GridPane.columnIndex="0"
+                          GridPane.rowIndex="1"
+                          spacing="12"
+                          alignment="CENTER"
+                          prefHeight="190"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E7F0; -fx-border-radius: 12;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+
+                        <Label text="Array Generator"
+                               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #202B46;"/>
+
+                        <Label text="Generate arrays with different input patterns."
+                               wrapText="true"
+                               alignment="CENTER"
+                               style="-fx-text-fill: #68748A; -fx-font-size: 13px;"/>
+
+                        <Label text="Random | Sorted | Reverse Sorted | Nearly Sorted"
+                               wrapText="true"
+                               alignment="CENTER"
+                               style="-fx-text-fill: #4263EB; -fx-font-size: 12px;"/>
+                    </VBox>
+
+                    <!-- Card 4 -->
+                    <VBox GridPane.columnIndex="1"
+                          GridPane.rowIndex="1"
+                          spacing="12"
+                          alignment="CENTER"
+                          prefHeight="190"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E7F0; -fx-border-radius: 12;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+
+                        <Label text="Performance Insights"
+                               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #202B46;"/>
+
+                        <Label text="Analyze sorting performance and comparison counts."
+                               wrapText="true"
+                               alignment="CENTER"
+                               style="-fx-text-fill: #68748A; -fx-font-size: 13px;"/>
+
+                        <Label text="Execution Time &amp; Comparisons"
+                               style="-fx-text-fill: #4263EB; -fx-font-size: 12px;"/>
+                    </VBox>
+
+                    <!-- Card 5 -->
+                    <VBox GridPane.columnIndex="0"
+                          GridPane.rowIndex="2"
+                          GridPane.columnSpan="2"
+                          GridPane.halignment="CENTER"
+                          spacing="12"
+                          alignment="CENTER"
+                          prefHeight="190"
+                          maxWidth="500"
+                          style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E7F0; -fx-border-radius: 12;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+
+                        <Label text="Custom Objects &amp; Comparator"
+                               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #202B46;"/>
+
+                        <Label text="Sort student objects using a custom Comparator."
+                               wrapText="true"
+                               alignment="CENTER"
+                               style="-fx-text-fill: #68748A; -fx-font-size: 13px;"/>
+
+                        <Button text="Open Object Sorting"
+                                onAction="#openObjectSorting"
+                                prefWidth="190"
+                                style="-fx-background-color: #4263EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;"/>
+                    </VBox>
+
+                </GridPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #202B46;">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <Label text="Merge Sort Studio | JavaFX Project"
+                   style="-fx-text-fill: #B8C4DC; -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
